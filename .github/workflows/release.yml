@@ -1,0 +1,32 @@
+name: Release
+
+# "v1.2.3" etiketi push edilince jar'i derler, dener ve Release olarak yayinlar
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: mvn -B -ntp clean package
+      - name: Etiket ile pom.xml surumu ayni mi
+        run: test -f "target/AccountLink-${GITHUB_REF_NAME#v}.jar"
+      - name: Paketlenmis jar'i dene
+        run: java -cp target/AccountLink-*.jar .github/smoke/ShadedJarSmoke.java
+      - name: Yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=".github/release-notes/$GITHUB_REF_NAME.md"
+          if [ -f "$NOTES" ]; then set -- --notes-file "$NOTES"; else set -- --generate-notes; fi
+          gh release create "$GITHUB_REF_NAME" target/AccountLink-*.jar --verify-tag --title "AccountLink ${GITHUB_REF_NAME#v}" "$@"
