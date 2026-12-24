@@ -1,0 +1,21 @@
+name: AccountLink
+version: '${project.version}'
+main: com.linkmc.accountlink.AccountLinkPlugin
+author: Jestron
+description: Minecraft-Discord hesap esleme ve LuckPerms rol senkronizasyonu
+api-version: '1.16'
+depend: [LuckPerms]
+
+commands:
+  hesapesle:
+    description: Hesap esleme ana komutu
+    usage: /<command> [kontrol|kaldir|reload] [oyuncu]
+    aliases: [link, bagla, hesapbagla]
+
+permissions:
+  accountlink.use:
+    description: Esleme kodu alma
+    default: true
+  accountlink.admin:
+    description: kontrol, kaldir ve reload komutlari
+    default: op

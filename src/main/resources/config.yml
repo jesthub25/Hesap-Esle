@@ -1,0 +1,110 @@
+# Discord Bot Ayarlari
+# Developer Portal > Bot sayfasinda SERVER MEMBERS INTENT ve MESSAGE CONTENT INTENT acik olmali.
+discord:
+  token: "BOT_TOKEN_BURAYA"
+  guild-id: "GUILD_ID_BURAYA"
+  # Oyuncularin kodu yazacagi kanal
+  channel-id: "KANAL_ID_BURAYA"
+
+  # Esleme dogrulama rolu: esli oldugu surece uyede kalir, esleme kalkinca alinir
+  verification-role-id: ""
+
+  # Buton mesaj ayarlari
+  button:
+    label: "Eslemeyi Kaldir"
+    color: "DANGER" # DANGER (kirmizi), PRIMARY (mavi), SUCCESS (yesil), SECONDARY (gri)
+    emoji: "⚠️"    # Bos birakmak icin: ""  |  Sunucu emojisi: "<:ad:id>"
+
+# Webhook Ayarlari
+webhook:
+  enabled: false
+  url: ""
+  avatar-url: ""
+
+# Kod Ayarlari
+code:
+  length: 6         # 4 - 32
+  expire-minutes: 5
+  characters: "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+# Rol Eslestirme (LuckPerms Grup Adi : Discord Rol ID)
+# Sure formati: 1w (1 hafta), 1d (1 gun), 2h (2 saat), 30m (30 dk), 0 (sonsuz)
+#
+# Sure, rol ilk verildiginde baslar ve dolunca rol alinir. Oyuncu gruptan cikip tekrar
+# girerse yeniden baslar. Gruplari LuckPerms'te zaten sureli veriyorsaniz "0" yazin:
+# grup bitince rol de kendiliginden alinir, uzatmalar da dogru calisir.
+role-mapping:
+  lvip:
+    role-id: ""
+    duration: "30d"
+  lvip+:
+    role-id: ""
+    duration: "30d"
+  sponsor:
+    role-id: ""
+    duration: "30d"
+  mvip:
+    role-id: ""
+    duration: "30d"
+  vip:
+    role-id: ""
+    duration: "30d"
+  medya:
+    role-id: ""
+    duration: "0"
+  booster:
+    role-id: ""
+    duration: "30d"
+  youtuber:
+    role-id: ""
+    duration: "30d"
+
+# Esleme Odulu (Konsol komutu - oyuncu gormez)
+# %player% = Oyuncu adi, %uuid% = Oyuncu UUID
+# Her Discord ve her Minecraft hesabi yalnizca bir kez odul alir.
+# Oyuncu esleme aninda cevrimdisiysa odul sonraki girisinde verilir.
+reward-command: ""
+
+# Senkronizasyon Ayarlari
+sync:
+  interval-seconds: 30           # Cevrimici oyuncular (en az 10)
+  offline-interval-seconds: 300  # Cevrimdisi oyuncular (en az 30)
+  remove-roles-when-unlinked: true
+  sync-on-join: true
+  temp-role-check-interval: 60   # Saniye (en az 10)
+
+# Oyun ici mesajlar. Bos birakilan ("") mesaj gonderilmez.
+messages:
+  prefix: "&8[&bLink&8] &r"
+  code-generated: "&aEsleme kodunuz: &e&l%code%&r&a - Discord'da botun bulundugu kanala yaziniz. &7(Sure: %minutes% dk)"
+  link-success: "&a&lHesap esleme tamamlandi! &7Discord: &b%discord% &8(%id%)"
+  already-linked: "&cZaten eslisiniz: &e%info%"
+  unlinked: "&cDiscord eslemeniz kaldirildi!"
+  role-expired: "&cDiscord rolunuzun suresi doldu."
+  reward-received: "&aOdulunuzu aldiniz!"
+  reward-already-received: "&7Bu hesap daha once odul aldigi icin tekrar odul verilmedi."
+  bot-offline: "&cDiscord botu su an bagli degil, biraz sonra tekrar deneyin."
+  players-only: "&cBu komut sadece oyuncular icin gecerlidir!"
+  player-not-found: "&cOyuncu bulunamadi!"
+  player-not-linked: "&cBu oyuncu eslememis! Oyuncu: %player%"
+  link-removed: "&a%player% adli oyuncunun eslemesi kaldirildi."
+  roles-not-removed: "&eDiscord botu bagli olmadigi icin rolleri alinamadi, elle alin."
+  link-info: "&e%player% &7--> &b%discord%"
+  reload-success: "&aConfig yenilendi!"
+  reload-failed: "&cconfig.yml hatali, eski ayarlar korunuyor. Ayrinti konsolda."
+  no-permission: "&cYetkiniz yok!"
+  usage: "&cKullanim: /%label% [kontrol|kaldir|reload]"
+  usage-check: "&cKullanim: /%label% kontrol <oyuncu>"
+  usage-remove: "&cKullanim: /%label% kaldir <oyuncu>"
+  error: "&cBir hata olustu, yetkililere bildirin."
+
+# Discord mesajlari
+discord-messages:
+  link-success: "✅ **%player%** adli Minecraft hesabi ile basariyla eslestiniz!\nHesabiniz: %discord%\nAsagidaki buton ile eslemeyi kaldirabilirsiniz."
+  invalid-code: "❌ Bu kod gecersiz veya suresi dolmus!"
+  too-many-attempts: "⏳ Cok fazla hatali deneme yaptiniz, bir dakika sonra tekrar deneyin."
+  discord-already-linked: "⚠️ Bu Discord hesabi zaten bir Minecraft hesabi ile eslidir!"
+  minecraft-already-linked: "⚠️ Bu Minecraft hesabi zaten bir Discord hesabi ile eslidir!"
+  not-your-link: "❌ Bu esleme size ait degil veya zaten kaldirilmis."
+  unlink-success: "✅ **%player%** ile olan eslemeniz kaldirildi."
+  error: "❌ Bir hata olustu, lutfen yetkililere bildirin."
