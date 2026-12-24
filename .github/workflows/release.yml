@@ -27,6 +27,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Release GitHub arayuzunden acildiysa zaten vardir; yoksa olustur
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --verify-tag --title "AccountLink ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" target/AccountLink-*.jar --clobber
           NOTES=".github/release-notes/$GITHUB_REF_NAME.md"
-          if [ -f "$NOTES" ]; then set -- --notes-file "$NOTES"; else set -- --generate-notes; fi
-          gh release create "$GITHUB_REF_NAME" target/AccountLink-*.jar --verify-tag --title "AccountLink ${GITHUB_REF_NAME#v}" "$@"
+          if [ -f "$NOTES" ]; then gh release edit "$GITHUB_REF_NAME" --notes-file "$NOTES"; fi
