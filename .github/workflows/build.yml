@@ -13,14 +13,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
           cache: maven
       - run: mvn -B -ntp clean package
-      - uses: actions/upload-artifact@v4
+      - name: Paketlenmis jar'i dene
+        run: java -cp target/AccountLink-*.jar .github/smoke/ShadedJarSmoke.java
+      - uses: actions/upload-artifact@v6
         with:
           name: AccountLink
           path: target/AccountLink-*.jar
